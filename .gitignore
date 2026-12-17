@@ -1,0 +1,30 @@
+# Renesas CS+ for CC 构建产物与缓存
+DefaultBuild/
+DepFiles/
+Debug/
+Release/
+*.obj
+*.abs
+*.mot
+*.hex
+*.map
+*.clnk
+*.dep
+*.lst
+*.prn
+*.sni
+*.xrf
+*.lbp
+*.err
+
+# CS+ 个人用户布局与临时配置
+*.mtud
+*.mtsp
+*.bk
+*.bak
+*.tmp
+
+# 编辑器与系统文件
+.vscode/
+.DS_Store
+Thumbs.db
