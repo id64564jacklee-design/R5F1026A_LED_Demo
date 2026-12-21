@@ -24,7 +24,7 @@ void R_Systeminit(void)
     PIOR = 0x00U;            /* 使用默认外设引脚映射 */
     R_CGC_Get_ResetSource(); /* 读取复位源标志 */
     R_CGC_Create();          /* 初始化内部 24MHz 高速振荡器 */
-    R_PORT_Create();         /* 初始化流水灯及喂狗 GPIO 端口 */
+    R_PORT_Create();         /* 初始化流水灯 GPIO 端口 */
     R_TAU0_Create();         /* 初始化 TAU0 CH0 1ms 间隔定时器 */
     IAWCTL = 0x00U;          /* 关闭非法内存访问保护 */
 }

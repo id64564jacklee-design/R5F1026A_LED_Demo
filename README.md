@@ -12,7 +12,7 @@
 | **开发 IDE** | **Renesas CS+ for CC**（V8.08.00 及以上） |
 | **编译器** | **CC-RL**（V1.11.00） |
 | **调试/烧录器** | E1 / E2 / E2 Lite（单线 `TOOL0` 接口） |
-| **系统时钟** | 内部高速振荡器 `fIH = 24 MHz`（`User Option Byte = 0xEF7FE0`：片内 WDT 关/改用外置 XC6121、LVD 2.81V/2.75V 复位保护、24MHz HS 模式；`OCDBG = 0x85` 且预留 `3E00-3FFF` 调试监控区） |
+| **系统时钟** | 内部高速振荡器 `fIH = 24 MHz`（`User Option Byte = 0xEF7FE0`：片内 WDT 关、LVD 2.81V/2.75V 复位保护、24MHz HS 模式；`OCDBG = 0x85` 且预留 `3E00-3FFF` 调试监控区） |
 | **定时机制** | TAU0 CH0 产生 **1 ms** 硬件定时中断 → 分频 **10 ms** 主循环节拍 → 每 **200 ms** 切换一格流水灯 |
 
 ---
@@ -27,7 +27,6 @@
 | **`LED1`** | `P4_1` (`P4_bit.no1`) | **Pin 3** | 数字推挽输出 | 第 2 路流水灯（低电平点亮） |
 | **`LED2`** | `P6_0` (`P6_bit.no0`) | **Pin 11** | **N-ch 开漏输出** | 第 3 路流水灯（低电平点亮） |
 | **`LED3`** | `P6_1` (`P6_bit.no1`) | **Pin 12** | **N-ch 开漏输出** | 第 4 路流水灯（低电平点亮） |
-| **`WD_PIN`** | `P1_4` (`P1_bit.no4`) | **Pin 13** | 数字推挽输出 | 外部看门狗喂狗信号（每 10 ms 翻转一次，兼容带外置看门狗的底板） |
 
 ### 2. 硬件接法（必须注意）
 
@@ -51,9 +50,9 @@
 R5F1026A_LED_Demo/
 ├── test_1_0.mtpj          # CS+ for CC 工程文件（已配好 24MHz 选项字节 EF7FE0 与片上调试 0x85 / 3E00-3FFF）
 ├── test_1_0.rcpe          # Renesas 通用工程文件（与 test_1_0.mtpj 同步）
-├── r_main.c               # 主函数：10ms 节拍喂狗 + 200ms 非阻塞 4 路流水灯逻辑
+├── r_main.c               # 主函数：基于 10ms 节拍的 200ms 非阻塞 4 路流水灯逻辑
 ├── r_systeminit.c         # 上电硬件总初始化（hdwinit -> R_Systeminit）
-├── r_cg_userdefine.h      # 端口位域简化宏与 LED0~LED3 / WD_PIN 定义
+├── r_cg_userdefine.h      # 端口位域简化宏与 LED0~LED3 定义
 ├── r_cg_port.c / .h       # GPIO 数字模式与输入/输出方向初始化
 ├── r_cg_port_user.c       # GPIO 端口模块用户扩展文件
 ├── r_cg_timer.c / .h      # TAU0 CH0 1ms 间隔定时器驱动

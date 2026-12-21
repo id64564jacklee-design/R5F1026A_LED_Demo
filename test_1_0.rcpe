@@ -1040,7 +1040,7 @@
           &lt;setting name="Output_value" value="0" /&gt;
         &lt;/P13&gt;
         &lt;P14&gt;
-          &lt;setting name="Operation" value="output" /&gt;
+          &lt;setting name="Operation" value="unused" /&gt;
           &lt;setting name="Pull_up" value="unused" /&gt;
           &lt;setting name="TTL_buffer" value="unused" /&gt;
           &lt;setting name="N-ch_open-drain" value="unused" /&gt;

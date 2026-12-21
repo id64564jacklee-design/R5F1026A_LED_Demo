@@ -38,8 +38,5 @@
 #define LED1    P4_1    /* Pin 3  (P41，推挽输出) */
 #define LED2    P6_0    /* Pin 11 (P60，N-ch 开漏输出) */
 #define LED3    P6_1    /* Pin 12 (P61，N-ch 开漏输出) */
-
-/* 外部看门狗喂狗引脚（兼容 SA628 底板 U8 XC6121） */
-#define WD_PIN  P1_4    /* Pin 13 (P14) */
 /* End user code. Do not edit comment generated here */
 #endif
