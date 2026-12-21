@@ -22,7 +22,7 @@
 全局变量与函数声明
 ***********************************************************************************************************************/
 /* Start user code for global. Do not edit comment generated here */
-static uint16_t cnt = 0U;            /* 1ms 计数器，计满 10 次即 10ms */
+static uint8_t cnt = 0U;             /* 1ms 计数器，计满 10 次即 10ms */
 extern volatile uint8_t reach_10ms;  /* 10ms 到达标志（供 r_main.c 主循环查询） */
 /* End user code. Do not edit comment generated here */
 

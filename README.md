@@ -12,7 +12,7 @@
 | **开发 IDE** | **Renesas CS+ for CC**（V8.08.00 及以上） |
 | **编译器** | **CC-RL**（V1.11.00） |
 | **调试/烧录器** | E1 / E2 / E2 Lite（单线 `TOOL0` 接口） |
-| **系统时钟** | 内部高速振荡器 `fIH = 24 MHz`（`User Option Byte = 0xEFFFE0`，无需外部晶振） |
+| **系统时钟** | 内部高速振荡器 `fIH = 24 MHz`（`User Option Byte = 0xEF7FE0`：片内 WDT 关/改用外置 XC6121、LVD 2.81V/2.75V 复位保护、24MHz HS 模式；`OCDBG = 0x85` 且预留 `3E00-3FFF` 调试监控区） |
 | **定时机制** | TAU0 CH0 产生 **1 ms** 硬件定时中断 → 分频 **10 ms** 主循环节拍 → 每 **200 ms** 切换一格流水灯 |
 
 ---
@@ -49,18 +49,21 @@
 
 ```text
 R5F1026A_LED_Demo/
-├── test_1_0.mtpj          # CS+ for CC 工程文件（已配好 24MHz 选项字节 EFFFE0 与片上调试）
+├── test_1_0.mtpj          # CS+ for CC 工程文件（已配好 24MHz 选项字节 EF7FE0 与片上调试 0x85 / 3E00-3FFF）
+├── test_1_0.rcpe          # Renesas 通用工程文件（与 test_1_0.mtpj 同步）
 ├── r_main.c               # 主函数：10ms 节拍喂狗 + 200ms 非阻塞 4 路流水灯逻辑
 ├── r_systeminit.c         # 上电硬件总初始化（hdwinit -> R_Systeminit）
 ├── r_cg_userdefine.h      # 端口位域简化宏与 LED0~LED3 / WD_PIN 定义
 ├── r_cg_port.c / .h       # GPIO 数字模式与输入/输出方向初始化
+├── r_cg_port_user.c       # GPIO 端口模块用户扩展文件
 ├── r_cg_timer.c / .h      # TAU0 CH0 1ms 间隔定时器驱动
 ├── r_cg_timer_user.c      # INTTM00 1ms 定时中断服务函数（生成 reach_10ms 标志）
 ├── r_cg_cgc.c / .h        # 内部 24MHz 时钟初始化
+├── r_cg_cgc_user.c        # 复位源读取函数（R_CGC_Get_ResetSource）
 ├── r_cg_macrodriver.h     # 通用数据类型与中断控制宏（EI / DI / NOP）
 ├── iodefine.h             # R5F1026A 芯片 SFR 寄存器与位域定义
 ├── cstart.asm / stkinit.asm # 启动与堆栈初始化汇编
-├── .gitignore             # 过滤 CS+ 编译产物与个人布局缓存
+├── .gitignore             # 过滤 CS+ 编译产物、手册缓存与个人布局文件
 └── README.md              # 本说明文档
 ```
 
@@ -71,5 +74,6 @@ R5F1026A_LED_Demo/
 1. 使用 **Renesas CS+ for CC** 打开本目录下的 `test_1_0.mtpj`。
 2. **注意路径要求**：请将本工程放在**纯英文、无空格**的本地磁盘路径下（瑞萨工具链要求）。
 3. 按 **`F7`**（`Build Project`）编译工程，确认 `0 Error, 0 Warning`。
-4. 连接 E1 / E2 / E2 Lite 仿真器至目标板 `TOOL0`、`RESET`、`VDD`、`GND`，按 **`F6`**（`Build & Download`）下载固件，按 **`F5`** 运行即可看到 4 颗 LED 按 200 ms 间隔依次循环点亮。
-5. **中文注释显示**：所有核心源码均采用 **UTF-8（带 BOM）** 编码保存，CS+ 可直接正常识别中文注释。
+4. **切换调试工具**：工程默认调试工具为 `RL78 Simulator`（24 MHz，无硬件时可直接用于软件仿真）；真机下载前，请在 CS+ 左侧 `Project Tree` 右键 `RL78 Simulator (Debug Tool)` → `Using Debug Tool` → 选择实际使用的 **`RL78 E1 (Serial)` / `RL78 E2` / `RL78 E2 Lite`**，并确认仿真器供电选项与底板 **+3.3V** 电源一致（底板已供电时请关闭仿真器对外供电，避免冲突或过压）。
+5. 连接 E1 / E2 / E2 Lite 仿真器至目标板 `TOOL0`、`RESET`、`VDD`、`GND`，按 **`F6`**（`Build & Download`）下载固件，按 **`F5`** 运行即可看到 4 颗 LED 按 200 ms 间隔依次循环点亮。
+6. **中文注释显示**：所有含中文注释的核心源码均采用 **UTF-8（带 BOM）+ CRLF** 保存，CS+ 可直接正常识别中文注释。

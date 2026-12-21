@@ -23,6 +23,7 @@ Release/
 *.bk
 *.bak
 *.tmp
+SmartManual Docs/
 
 # 编辑器与系统文件
 .vscode/
