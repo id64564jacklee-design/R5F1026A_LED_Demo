@@ -11,7 +11,7 @@
 | **目标芯片** | Renesas **R5F1026A**（RL78/G12 系列，20-Pin，16 KB Flash / 1.5 KB RAM） |
 | **开发 IDE** | **Renesas CS+ for CC**（V8.08.00 及以上） |
 | **编译器** | **CC-RL**（V1.11.00） |
-| **调试/烧录器** | E1 / E2 / E2 Lite（单线 `TOOL0` 接口） |
+| **调试/烧录器** | 适用瑞萨官方架构的 **EZ-CUBE3** 仿真下载器（亦兼容 E1 / E2 / E2 Lite，单线 `TOOL0` 接口） |
 | **系统时钟** | 内部高速振荡器 `fIH = 24 MHz`（`User Option Byte = 0xEF7FE0`：片内 WDT 关、LVD 2.81V/2.75V 复位保护、24MHz HS 模式；`OCDBG = 0x85` 且预留 `3E00-3FFF` 调试监控区） |
 | **定时机制** | TAU0 CH0 产生 **1 ms** 硬件定时中断 → 分频 **10 ms** 主循环节拍 → 每 **200 ms** 切换一格流水灯 |
 
@@ -73,6 +73,6 @@ R5F1026A_LED_Demo/
 1. 使用 **Renesas CS+ for CC** 打开本目录下的 `test_1_0.mtpj`。
 2. **注意路径要求**：请将本工程放在**纯英文、无空格**的本地磁盘路径下（瑞萨工具链要求）。
 3. 按 **`F7`**（`Build Project`）编译工程，确认 `0 Error, 0 Warning`。
-4. **切换调试工具**：工程默认调试工具为 `RL78 Simulator`（24 MHz，无硬件时可直接用于软件仿真）；真机下载前，请在 CS+ 左侧 `Project Tree` 右键 `RL78 Simulator (Debug Tool)` → `Using Debug Tool` → 选择实际使用的 **`RL78 E1 (Serial)` / `RL78 E2` / `RL78 E2 Lite`**，并确认仿真器供电选项与底板 **+3.3V** 电源一致（底板已供电时请关闭仿真器对外供电，避免冲突或过压）。
-5. 连接 E1 / E2 / E2 Lite 仿真器至目标板 `TOOL0`、`RESET`、`VDD`、`GND`，按 **`F6`**（`Build & Download`）下载固件，按 **`F5`** 运行即可看到 4 颗 LED 按 200 ms 间隔依次循环点亮。
+4. **切换调试工具**：工程默认调试工具为 `RL78 Simulator`（24 MHz，无硬件时可直接用于软件仿真）；真机下载前，请在 CS+ 左侧 `Project Tree` 右键 `RL78 Simulator (Debug Tool)` → `Using Debug Tool` → 选择实际使用的调试器（**该程序适用瑞萨官方架构的 EZ-CUBE3 仿真下载器**，CS+ 中按所用固件/驱动对应选择 `RL78 E2 Lite` / `RL78 E1 (Serial)` / `RL78 E2`），并确认仿真器供电选项与底板 **+3.3V** 电源一致（底板已供电时请关闭仿真器对外供电，避免冲突或过压）。
+5. 连接 **EZ-CUBE3**（或 E1 / E2 / E2 Lite）仿真下载器至目标板 `TOOL0`、`RESET`、`VDD`、`GND`，按 **`F6`**（`Build & Download`）下载固件，按 **`F5`** 运行即可看到 4 颗 LED 按 200 ms 间隔依次循环点亮。
 6. **中文注释显示**：所有含中文注释的核心源码均采用 **UTF-8（带 BOM）+ CRLF** 保存，CS+ 可直接正常识别中文注释。

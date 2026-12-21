@@ -16,6 +16,7 @@ Release/
 *.xrf
 *.lbp
 *.err
+QualityReport*.txt
 
 # CS+ 个人用户布局与临时配置
 *.mtud
